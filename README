@@ -1,0 +1,15 @@
+Lab 2 – Entity Recognition (Python, spaCy)
+
+I used spaCy (en_core_web_sm) to build an NLP pipeline consisting of sentence boundary detection, tokenization, and named entity recognition.
+
+For each input text, the pipeline extracts the list of sentences, the list of tokens, and the recognized named entities (PERSON, ORG, GPE/LOC, DATE, MONEY, PERCENT, etc.).
+
+The extracted entities are grouped by type in order to easily identify all entities belonging to the same category.
+
+The code was tested on a custom text (e.g. IBM / Oracle example) and on a new dataset consisting of three additional text samples.
+
+During installation on Windows, an error occurred while compiling the blis dependency. This issue was resolved by installing spaCy using precompiled binary wheels (--only-binary=:all:).
+
+The small spaCy model may produce classification ambiguities (for example, “Oracle” being recognized as a PERSON in some contexts). This behavior represents a known limitation of the en_core_web_sm model.
+
+The full program output (sentences, tokens, and extracted entities) is saved in the output text file (.txt) included with the submission.
